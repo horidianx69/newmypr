@@ -3,7 +3,7 @@
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { MobileNav, MobileNavHeader, MobileNavMenu, NavBody, Navbar, NavItems } from "@/components/ui/resizable-navbar";
 
 const LINKS = [
@@ -11,12 +11,12 @@ const LINKS = [
     { name: "Tracker", link: "/tracker" },
 ];
 
-export function SiteNav() {
-    return <Nav pathname={usePathname()} />;
+export function SiteNav({ account }: { account: ReactNode }) {
+    return <Nav pathname={usePathname()} account={account} />;
 }
 
-export function SiteNavFallback() {
-    return <Nav pathname="" />;
+export function SiteNavFallback({ account }: { account: ReactNode }) {
+    return <Nav pathname="" account={account} />;
 }
 
 function Logo() {
@@ -27,7 +27,7 @@ function Logo() {
     );
 }
 
-function Nav({ pathname }: { pathname: string }) {
+function Nav({ pathname, account }: { pathname: string; account: ReactNode }) {
     const [open, setOpen] = useState(false);
     const items = LINKS.map((l) => ({ ...l, active: pathname.startsWith(l.link) }));
 
@@ -36,6 +36,7 @@ function Nav({ pathname }: { pathname: string }) {
             <NavBody>
                 <Logo />
                 <NavItems items={items} />
+                <div className="relative z-20">{account}</div>
             </NavBody>
 
             <MobileNav>
@@ -49,6 +50,7 @@ function Nav({ pathname }: { pathname: string }) {
                     >
                         {open ? <IconX /> : <IconMenu2 />}
                     </button>
+                    {account}
                 </MobileNavHeader>
                 <MobileNavMenu isOpen={open} onClose={() => setOpen(false)}>
                     {items.map((item) => (

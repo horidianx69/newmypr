@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { LabelChip } from "@/components/LabelChip";
+import { SaveButton } from "@/features/tracker/SaveButton";
 import { repoName, type Issue } from "@/lib/types";
 
-interface IssueCardProps {
-  issue: Issue;
-  onSave?: (issue: Issue) => void;
-}
-
-export function IssueCard({ issue, onSave }: IssueCardProps) {
+export function IssueCard({ issue }: { issue: Issue }) {
   const repo = repoName(issue);
   return (
     <article className="flex h-full flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
@@ -20,11 +16,7 @@ export function IssueCard({ issue, onSave }: IssueCardProps) {
             {issue.title}
           </a>
         </div>
-        {onSave && (
-          <button type="button" onClick={() => onSave(issue)} className="shrink-0 rounded-md border border-zinc-700 px-3 py-1 text-sm">
-            Save
-          </button>
-        )}
+        <SaveButton issue={issue} />
       </div>
       <div className="mt-2 flex items-center gap-2 overflow-hidden">
         {issue.labels.slice(0, 3).map((label) => (

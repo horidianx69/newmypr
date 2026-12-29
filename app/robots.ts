@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const base = process.env.APP_URL ?? "http://localhost:3000";
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/tracker" },
-    sitemap: "http://localhost:3000/sitemap.xml",
+    rules: { userAgent: "*", allow: "/", disallow: ["/explore", "/language", "/repo", "/tracker", "/api/"] },
+    sitemap: `${base}/sitemap.xml`,
   };
 }
