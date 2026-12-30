@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getViewer, type Viewer } from "@/lib/auth";
-import { addIssue as addToDb, removeIssue as removeFromDb } from "@/lib/tracker";
+import { addIssue as addToDb, removeIssue as removeFromDb, updateNote } from "@/lib/tracker";
 
 export type Result = { ok: true } | { error: string };
 
@@ -51,6 +51,28 @@ export async function removeIssue(id: unknown): Promise<Result> {
 
     // 3. Remove the issue
     await removeFromDb(auth.user.id, parsed.data);
+
+    // 4. Refresh the tracker page
+    revalidatePath("/tracker");
+    return { ok: true };
+}
+
+const noteForm = z.object({
+    id: z.coerce.number().int().positive(),
+    note: z.string().max(2000, "Notes can be at most 2,000 characters."),
+});
+
+export async function saveNote(_prev: Result, formData: FormData): Promise<Result> {
+    // 1. Check the data
+    const parsed = noteForm.safeParse({ id: formData.get("id"), note: formData.get("note") });
+    if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid note." };
+
+    // 2. Check the user
+    const auth = await signedIn();
+    if ("error" in auth) return auth;
+
+    // 3. Save the note
+    await updateNote(auth.user.id, parsed.data.id, parsed.data.note);
 
     // 4. Refresh the tracker page
     revalidatePath("/tracker");

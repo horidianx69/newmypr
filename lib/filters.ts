@@ -54,6 +54,17 @@ export function parseFilters(params: Params): Filters {
   };
 }
 
+export function toQueryString(f: Filters): string {
+  const p = new URLSearchParams();
+  if (f.q.trim()) p.set("q", f.q.trim());
+  if (f.lang) p.set("lang", f.lang);
+  p.set("labels", f.labels.join(","));
+  if (!f.unassigned) p.set("unassigned", "0");
+  if (f.updated !== DEFAULT_FILTERS.updated) p.set("updated", f.updated);
+  if (f.sort !== DEFAULT_FILTERS.sort) p.set("sort", f.sort);
+  return p.toString();
+}
+
 export function buildQuery(f: Filters, now: Date): string {
   const parts = [f.q.trim(), "is:issue", "is:open", "archived:false"];
   if (f.labels.length) parts.push(`label:${f.labels.map((l) => `"${l}"`).join(",")}`);

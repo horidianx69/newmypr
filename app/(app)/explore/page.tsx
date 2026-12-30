@@ -32,5 +32,5 @@ async function ExploreResults({ searchParams }: Pick<PageProps<"/explore">, "sea
   } catch (err) {
     firstError = err instanceof Error ? err.message : "Could not load issues.";
   }
-  return <ExploreClient first={first} firstError={firstError} />;
+  return <ExploreClient filters={filters} first={first} firstError={firstError} />;
 }

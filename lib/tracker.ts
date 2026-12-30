@@ -22,3 +22,11 @@ export async function removeIssue(userId: string, issueId: number): Promise<void
     await connectDb();
     await Tracker.updateOne({ userId }, { $pull: { items: { id: issueId } } });
 }
+
+export async function updateNote(userId: string, issueId: number, note: string): Promise<void> {
+    await connectDb();
+    await Tracker.updateOne(
+        { userId, "items.id": issueId },
+        { $set: { "items.$.note": note } }
+    );
+}

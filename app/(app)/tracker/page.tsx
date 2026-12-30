@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListSkeleton } from "@/components/ListSkeleton";
+import { NotesForm } from "@/features/tracker/NotesForm";
 import { getViewer } from "@/lib/auth";
 import { getTracker } from "@/lib/tracker";
 
@@ -34,6 +35,7 @@ async function TrackerList() {
           <a href={item.url} target="_blank" rel="noreferrer" className="font-medium hover:underline">
             {item.title}
           </a>
+          <NotesForm item={item} />
         </li>
       ))}
     </ul>
